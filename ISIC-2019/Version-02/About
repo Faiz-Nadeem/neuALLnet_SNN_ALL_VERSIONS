@@ -1,0 +1,10 @@
+Setting	                Previous setup(v1)	          New setup(v2)
+Training epochs	        40	                          60
+Early stopping patience	12	                          10
+Learning rate	          Purana optimizer LR	          3e-4
+Optimizer	              AdamW	                        AdamW
+Class weighting	        Normal loss	                  Melanoma weight 1.5
+KD Alpha	              0.5	                          0.70
+KD Temperature	        4	                            4
+Hard-label              loss CrossEntropy	            Weighted CrossEntropy
+Soft-label loss	        KL Divergence	                KL Divergence with temperature scaling
