@@ -1,1 +1,4 @@
-...
+our Teacher model (EfficientNet) is performing better overall, with 82% accuracy. Our Student model (SNN) is weaker at the default threshold of 0.5 
+because it misses many melanoma cases. However, when we lower its threshold to 0.10, it detects nearly 89% of melanoma cases and misses only 59 out 
+of 550, compared to 231 missed cases at 0.5. The trade-off is that it incorrectly flags more non-melanoma cases as melanoma. So our main problem is 
+not that the SNN cannot detect melanoma, but that we need to improve its ability to detect melanoma while keeping false positives under control.
