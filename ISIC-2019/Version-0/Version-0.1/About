@@ -1,0 +1,5 @@
+- Updated SNN Forward Pass: Neuron states are reset once before processing timesteps instead of resetting inside the timestep loop.
+- Temporal State Persistence: LIF neuron membrane states persist across timesteps during a forward pass.
+- State Reset After Forward Pass: Neuron states are cleared after processing to prevent state leakage between batches.
+- Output Shape Validation Updated: Replaced the hardcoded batch size in the assertion with images.shape[0] to support dynamic batch sizes.
+- Model Architecture Preserved: Existing CSNN architecture, including SE blocks, depthwise separable convolutions, LIF neurons, feature refinement, and classifier, remains unchanged.
