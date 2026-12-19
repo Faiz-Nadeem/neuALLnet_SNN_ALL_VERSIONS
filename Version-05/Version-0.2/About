@@ -1,1 +1,11 @@
-....
+1. Config cell (the one with DISTILL_TEMPERATURE = 4.0)
+NUM_EPOCHS_STUDENT: 50 → 60
+PATIENCE_STUDENT: 10 → 15
+Removed ReduceLROnPlateau. Replaced it with a 3-epoch warmup followed by cosine decay (LR goes from 1e-3 down to 1% of that).
+2. Training loop cell
+One line changed: scheduler_student.step(val_f1) → scheduler_student.step(). The new scheduler doesn't use validation F1. It simply steps once per epoch.
+3. Additional Last cell: new post-hoc code
+Flip test-time augmentation (TTA): averages the probabilities from 4 versions of each image (original, horizontal flip, vertical flip, both).
+Per-class weights tuned on the validation set only to maximize macro F1, then applied once to the test set.
+Saves validation and test probabilities and labels as .npy files.
+Prints test accuracy and macro F1 for both "TTA only" and "TTA + class weights", plus the classification report.
