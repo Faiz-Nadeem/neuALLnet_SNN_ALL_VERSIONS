@@ -1,1 +1,7 @@
-with 5 classes
+- Selected five classes: BCC, BKL, MEL, NV, and SCCKA; excluded AKIEC.
+- Applied data augmentation and ImageNet normalization.
+- Fine-tuned an EfficientNet-B2 teacher model.
+- Developed a four-time-step Spiking CNN student.
+- Applied knowledge distillation with weighted CE and KL-divergence loss.
+- Added warm-up, cosine learning-rate scheduling, gradient clipping, and early stopping.
+- Evaluated validation performance with four-view flip-based TTA.
