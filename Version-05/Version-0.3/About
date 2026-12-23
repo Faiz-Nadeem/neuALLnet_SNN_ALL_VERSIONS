@@ -1,7 +1,34 @@
 - Selected five classes: BCC, BKL, MEL, NV, and SCCKA; excluded AKIEC.
-- Applied data augmentation and ImageNet normalization.
-- Fine-tuned an EfficientNet-B2 teacher model.
-- Developed a four-time-step Spiking CNN student.
-- Applied knowledge distillation with weighted CE and KL-divergence loss.
-- Added warm-up, cosine learning-rate scheduling, gradient clipping, and early stopping.
-- Evaluated validation performance with four-view flip-based TTA.
+Teacher
+
+EfficientNet-B2 was retrained on the 5 classes with the improved recipe:
+separate learning rates for backbone and head
+warmup and cosine decay
+label smoothing
+class weights
+The checkpoint stores the class mapping, and the notebook asserts it matches.
+
+Student SNN
+
+The architecture is unchanged: 336,672 parameters, 4 time steps.
+Training uses warmup plus cosine LR, 60 epochs, patience 15, AdamW, and gradient clipping.
+Distillation uses T=4 with weights CE 0.3 and KD 0.7.
+I also recommended drop_last=True on the train loader to stabilize BatchNorm. The last run's best epoch was 34, so it was re-run. Confirm whether you applied that change.
+
+Findings
+A better teacher was the biggest lever. The teacher's validation macro F1 went from 0.61 to 0.72, and the student improved with it.
+The student matches the teacher at ranking. Its AUC is 0.867 vs 0.868 for the teacher, with about 23× fewer parameters (336k vs 7.7M). It keeps about 83% of the teacher's macro F1 and about 89% of its accuracy.
+Post-hoc tuning did not help.
+Tuning six class weights on validation overfit in the 6-class run (validation +0.035, test −0.011).
+The prior-adjustment step in the 5-class run found tau = 0 best, so the decision rule is already well calibrated.
+The remaining weakness is specific classes.
+BKL recall is 0.29 (35 BKL images were predicted as BCC).
+MEL recall is 0.42 (25 MEL images were predicted as NV, the most clinically important confusion).
+SCCKA and BCC are confused in both directions (25 and 28 images).
+This looks like a capacity and data limit of a small SNN trained from scratch on about 3,300 images, not a tuning issue.
+
+Caveats for the thesis
+The 6-class and 5-class results are not directly comparable. The classes, split and teacher all differ. Removing AKIEC, the hardest class, also raises macro F1 mechanically. Present them as two separate experiments.
+Validation numbers are optimistic. The checkpoint was chosen on validation, and the student's macro F1 dropped from about 0.61 on validation to 0.56 on test. Report the test numbers.
+The test set is small for the minority classes. BKL has 82 images and MEL has 67, so per-class numbers carry noise of a few points.
+A leftover data cell is wrong. Cell 4 uses idxmax over only the 5 selected classes, which mislabels AKIEC lesions. Cell 7 fixes it, but the prints in cells 5 and 6 come from the wrong table (for example, BCC 3027). Build the thesis tables from the corrected data (BCC 2522) only.
