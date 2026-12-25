@@ -1,0 +1,50 @@
+{
+    "student_architecture": "CSNN_Student_v2",
+    "student_parameters": 336672,
+    "classes": [
+        "BCC",
+        "BKL",
+        "MEL",
+        "NV",
+        "SCCKA"
+    ],
+    "time_steps": 4,
+    "tau": 2.0,
+    "v_threshold": 0.3,
+    "surrogate": "ATan",
+    "image_size": 256,
+    "batch_size": 16,
+    "epochs": 60,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "class_weighted_hard_loss": true,
+    "class_weights": [
+        0.050127141177654266,
+        0.23221628367900848,
+        0.28087112307548523,
+        0.16949118673801422,
+        0.2672942578792572
+    ],
+    "teacher_fusion": "probability mixture of softmax(logits/T)",
+    "imagenet_mean": [
+        0.485,
+        0.456,
+        0.406
+    ],
+    "imagenet_std": [
+        0.229,
+        0.224,
+        0.225
+    ],
+    "classifier_dropout": 0.3,
+    "reset_protocol": "functional.reset_net(model) before EVERY forward pass; no reset inside forward",
+    "learning_rate": 0.001,
+    "warmup_epochs": 5,
+    "temperature": 4.0,
+    "teacher_a_weight": 0.6,
+    "teacher_b_weight": 0.4,
+    "hard_loss_weight": 0.3,
+    "kd_loss_weight": 0.7,
+    "selection_metric": "validation_macro_f1"
+}
