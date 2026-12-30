@@ -1,0 +1,16 @@
+{
+    "seed": 42,
+    "classes": [
+        "BCC",
+        "BKL",
+        "MEL",
+        "NV",
+        "SCCKA"
+    ],
+    "train_count": 3314,
+    "val_count": 710,
+    "test_count": 711,
+    "train_hash": "6ccb93040858aae1af1452c454c991550e49dd7b492d3779fbf232086cbd7c2e",
+    "val_hash": "02187fffb9dd4393670556dd22f4c672ac05a21627b0cdcd586f73e14f72687f",
+    "test_hash": "3c62e9388d33ab18782eca4e3c49e33eec73d8dc120992b0c325e04f833acbf7"
+}
