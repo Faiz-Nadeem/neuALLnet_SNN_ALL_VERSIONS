@@ -1,4 +1,5 @@
-Fusion method	                  Best Validation Macro-F1
-Baseline temporal averaging	    0.5582
-Weighted loss fusion	          0.5672
-Temporal attention fusion       0.5632
+Fusion method	                                    Best Validation Macro-F1
+Temporal feature concatenation	                  0.5582
+2	Concatenation + weighted loss	                  0.5672
+3	Concatenation + temporal prediction attention	  0.5632
+
