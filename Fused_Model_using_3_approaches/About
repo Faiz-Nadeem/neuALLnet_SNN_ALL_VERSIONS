@@ -1,4 +1,0 @@
-Fusion method	                  Best Validation Macro-F1
-Baseline temporal averaging	    0.5582
-Weighted loss fusion	          0.5672
-Temporal attention fusion       0.5632
